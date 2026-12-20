@@ -207,14 +207,42 @@ for x in rows:
     x['gb'] = '—' if gb == 0 else (str(int(gb)) if gb == int(gb) else f'{gb:.1f}')
     s_ = x['streak']
     x['rk'] = ('G' + s_[1:]) if s_.startswith('W') else ('P' + s_[1:]) if s_.startswith('L') else s_
-# --- clasificación matemática (56 juegos; 1-4 directo al Round Robin, 5-6 Serie del Comodín) ---
-# Conservador: un empate posible cuenta como amenaza (no se asume desempate).
+# --- clasificación matemática (56 juegos; 1-4 directo al Round Robin, 5-6 Serie del Comodín, 7-8 fuera) ---
+# Usa el calendario real de los juegos que faltan y prueba todas las combinaciones de resultados.
+# Igual que los medios, un posible empate no le quita la clasificación a nadie: solo cuentan los que lo superarían.
 JUEGOS = 56
-for x in rows: x['max'] = x['w'] + max(0, JUEGOS - x['w'] - x['l'])
+def _code(n):
+    t = TEAMS.get(n) or TEAMS.get(unicodedata.normalize('NFKD', n).encode('ascii', 'ignore').decode())
+    return t[1] if t else None
+_fin = (d + datetime.timedelta(days=45)).isoformat()
+_sig = (d + datetime.timedelta(days=1)).isoformat()
+try:
+    rs = get(f'{API}/schedule?sportId=17&leagueId=135&startDate={_sig}&endDate={_fin}&gameType=R', OUTD/'resto.json')
+    RESTO = [(_code(g['teams']['away']['team']['name']), _code(g['teams']['home']['team']['name']))
+             for dd in rs.get('dates', []) for g in dd['games'] if g.get('gameType') == 'R']
+    RESTO = [g for g in RESTO if g[0] and g[1]]
+    print('juegos restantes LVBP:', len(RESTO))
+except Exception:
+    RESTO = None
+W0 = {x['code']: x['w'] for x in rows}
+peor = {c: 0 for c in W0}; mejor = {c: 9 for c in W0}
+if RESTO is not None and len(RESTO) <= 22:
+    n = len(RESTO)
+    for m in range(1 << n):
+        w = dict(W0)
+        for i, (a_, h_) in enumerate(RESTO): w[a_ if m >> i & 1 else h_] += 1
+        for c in w:
+            gt = sum(1 for u in w if u != c and w[u] > w[c])
+            if gt > peor[c]: peor[c] = gt
+            if gt < mejor[c]: mejor[c] = gt
+else:  # muchos juegos por delante: cota simple con el máximo de victorias posibles
+    MX = {x['code']: x['w'] + max(0, JUEGOS - x['w'] - x['l']) for x in rows}
+    for c in W0:
+        peor[c] = sum(1 for u in W0 if u != c and MX[u] > W0[c])
+        mejor[c] = sum(1 for u in W0 if u != c and W0[u] > MX[c])
 for x in rows:
-    arriba = sum(1 for y in rows if y is not x and y['max'] >= x['w'])
-    seguros = sum(1 for y in rows if y is not x and y['w'] > x['max'])
-    x['clasif'] = 'RR' if arriba <= 3 else 'C' if arriba <= 5 else 'E' if seguros >= 6 else ''
+    c = x['code']
+    x['clasif'] = 'RR' if peor[c] <= 3 else 'C' if peor[c] <= 5 else 'E' if mejor[c] >= 6 else ''
 lead = CODE2[rows[0]['code']]
 tied = [x for x in rows if x['gb'] == '—']
 titulo = f"{lead[0].upper()}<br><em>MANDA</em>" if len(tied) == 1 else "EMPATE<br><em>ARRIBA</em>"
