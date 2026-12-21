@@ -1,6 +1,6 @@
 # Líderes LVBP (imágenes sueltas para @deportesconcj)
 Uso: `cd tools/lideres-lvbp && python3 build.py <día>` (1, 2 o 3). Baja los líderes frescos de statsapi.mlb.com
-(sportId 17, leagueId 135), arma 5 imágenes 1080x1350 en out/ y deja resumen_dia<N>.json con los datos.
+(sportId 17, leagueId 135), arma 5 imágenes JPG 1080x1350 en out/ (TikTok rechaza PNG) y deja resumen_dia<N>.json con los datos.
 Requiere: playwright + /usr/bin/google-chrome, rembg (solo para recortar fotos nuevas).
 Plan: día 1 JONRONES, PONCHES, AVERAGE, SALVADOS, IMPULSADAS · día 2 HITS, GANADOS, BASES ROBADAS, EFECTIVIDAD, ANOTADAS ·
 día 3 DOBLES, HOLDS, TRIPLES, INNINGS, WHIP.

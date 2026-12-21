@@ -192,6 +192,6 @@ async def main():
             for nm, html in lst:
                 f = f'out/{k}_{nm}.html'; open(f, 'w').write(html)
                 await pg.goto(u(f)); await pg.wait_for_timeout(400)
-                await pg.screenshot(path=f'out/Lideres_{nm}.png')
+                await pg.screenshot(path=f'out/Lideres_{nm}.jpg', type='jpeg', quality=93)  # JPG: TikTok no acepta PNG
         await b.close()
 asyncio.run(main())
