@@ -121,7 +121,7 @@ def slide(cat, sub, leaders, fmt, kind, pos='', last=False):
 <div class="tag">LÍDERES DE {kind} · LVBP 2026-27</div>
 <div class="lvbp"><img src="{u('lg/LVBP.png')}"></div>
 <div class="sw">¿QUIÉN LO ALCANZA? 👀</div>
-<div class="cat" style="font-size:{112 if len(cat)>10 else 132}px">{cat}</div><div class="type">{sub} · al {FECHA}</div>
+<div class="cat" style="font-size:{100 if len(cat)>12 else 112 if len(cat)>10 else 132}px">{cat}</div><div class="type">{sub} · al {FECHA}</div>
 <div class="big" style="font-size:{bigsize}px">{val}</div>
 {hero}
 <div class="who" style="{'top:590px' if tie else ''}">{nm}{tm}</div>
