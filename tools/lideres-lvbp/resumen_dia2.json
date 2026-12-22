@@ -1,0 +1,186 @@
+{
+ "fecha": "21-12",
+ "items": [
+  {
+   "cat": "HITS",
+   "kind": "BATEO",
+   "value": "84",
+   "leaders": [
+    {
+     "id": 665922,
+     "name": "Simón Muzziotti",
+     "team": "Tiburones de La Guaira",
+     "photo": true
+    }
+   ],
+   "rest": [
+    {
+     "rank": 2,
+     "name": "Lorenzo Cedrola",
+     "value": "74"
+    },
+    {
+     "rank": 3,
+     "name": "Aron Estrada",
+     "value": "72"
+    },
+    {
+     "rank": 4,
+     "name": "Gabriel González",
+     "value": "68"
+    },
+    {
+     "rank": 4,
+     "name": "Lenyn Sosa",
+     "value": "68"
+    }
+   ]
+  },
+  {
+   "cat": "GANADOS",
+   "kind": "PICHEO",
+   "value": "5",
+   "leaders": [
+    {
+     "id": 671781,
+     "name": "Christian Mejías",
+     "team": "Tigres de Aragua",
+     "photo": true
+    },
+    {
+     "id": 683020,
+     "name": "Gustavo Rodríguez",
+     "team": "Cardenales de Lara",
+     "photo": true
+    }
+   ],
+   "rest": [
+    {
+     "rank": 3,
+     "name": "Luis Aréjula",
+     "value": "4"
+    },
+    {
+     "rank": 3,
+     "name": "Félix Doubront",
+     "value": "4"
+    },
+    {
+     "rank": 3,
+     "name": "Anthony Escobar",
+     "value": "4"
+    },
+    {
+     "rank": 3,
+     "name": "Jorge García",
+     "value": "4"
+    }
+   ]
+  },
+  {
+   "cat": "BASES ROBADAS",
+   "kind": "BATEO",
+   "value": "15",
+   "leaders": [
+    {
+     "id": 661411,
+     "name": "Lorenzo Cedrola",
+     "team": "Tigres de Aragua",
+     "photo": true
+    }
+   ],
+   "rest": [
+    {
+     "rank": 2,
+     "name": "Herlis Rodríguez",
+     "value": "14"
+    },
+    {
+     "rank": 3,
+     "name": "Luisangel Acuña",
+     "value": "13"
+    },
+    {
+     "rank": 3,
+     "name": "Víctor Arias",
+     "value": "13"
+    },
+    {
+     "rank": 3,
+     "name": "Yonny Hernández",
+     "value": "13"
+    }
+   ]
+  },
+  {
+   "cat": "EFECTIVIDAD",
+   "kind": "PICHEO",
+   "value": "4.23",
+   "leaders": [
+    {
+     "id": 691908,
+     "name": "Giussepe Velásquez",
+     "team": "Águilas del Zulia",
+     "photo": true
+    }
+   ],
+   "rest": [
+    {
+     "rank": 2,
+     "name": "Ronnie Williams",
+     "value": "4.41"
+    },
+    {
+     "rank": 3,
+     "name": "Jorge García",
+     "value": "5.48"
+    },
+    {
+     "rank": 4,
+     "name": "Junior Guerra",
+     "value": "5.84"
+    },
+    {
+     "rank": 5,
+     "name": "Félix Doubront",
+     "value": "5.84"
+    }
+   ]
+  },
+  {
+   "cat": "ANOTADAS",
+   "kind": "BATEO",
+   "value": "50",
+   "leaders": [
+    {
+     "id": 665922,
+     "name": "Simón Muzziotti",
+     "team": "Tiburones de La Guaira",
+     "photo": true
+    }
+   ],
+   "rest": [
+    {
+     "rank": 2,
+     "name": "Gabriel González",
+     "value": "47"
+    },
+    {
+     "rank": 3,
+     "name": "Víctor Bericoto",
+     "value": "46"
+    },
+    {
+     "rank": 4,
+     "name": "Wuilfredo Antúnez",
+     "value": "44"
+    },
+    {
+     "rank": 4,
+     "name": "Jorge Barrosa",
+     "value": "44"
+    }
+   ]
+  }
+ ]
+}
