@@ -199,8 +199,38 @@ for r in st.get('records', []):
     for t in r['teamRecords']:
         code = SHORT2CODE.get(t['team']['name'].split()[0]) or SHORT2CODE.get(acc(t['team']['name']).split()[0])
         rows.append(dict(code=code, w=t['wins'], l=t['losses'], pct=t['winningPercentage'],
-                         streak=(t.get('streak') or {}).get('streakCode', '')))
+                         streak=(t.get('streak') or {}).get('streakCode', ''),
+                         rs=t.get('runsScored', 0), ra=t.get('runsAllowed', 0)))
+# --- orden con los criterios de desempate de la LVBP (Condiciones de Campeonato, cláusula 1.04.1) ---
+# b) serie particular entre los empatados, c) diferencia de carreras entre ellos, d) carreras anotadas entre ellos,
+# e) diferencia de carreras general, f) carreras anotadas general.
+H2H = {}  # (a, b) -> [victorias de a sobre b, carreras de a vs b, carreras de b vs a]
+try:
+    _ss = get(f'{API}/schedule?sportId=17&leagueId=135&startDate={d.year}-09-01&endDate={DATE}&gameType=R', OUTD/'temporada.json')
+    for _dd in _ss.get('dates', []):
+        for _g in _dd['games']:
+            if _g.get('gameType') != 'R' or _g['status'].get('abstractGameState') != 'Final': continue
+            _A, _B = _g['teams']['away'], _g['teams']['home']
+            _ca = SHORT2CODE.get(acc(_A['team']['name']).split()[0]) or SHORT2CODE.get(_A['team']['name'].split()[0])
+            _cb = SHORT2CODE.get(acc(_B['team']['name']).split()[0]) or SHORT2CODE.get(_B['team']['name'].split()[0])
+            if not _ca or not _cb: continue
+            for _x, _y, _X, _Y in ((_ca, _cb, _A, _B), (_cb, _ca, _B, _A)):
+                h = H2H.setdefault((_x, _y), [0, 0, 0])
+                h[0] += 1 if _X.get('isWinner') else 0; h[1] += _X.get('score', 0); h[2] += _Y.get('score', 0)
+except Exception as _e:
+    print('aviso: sin serie particular', _e)
+def _desempate(grupo):
+    def k(x):
+        c = x['code']; otros = [y['code'] for y in grupo if y['code'] != c]
+        hw = sum(H2H.get((c, o), [0, 0, 0])[0] for o in otros)
+        hrs = sum(H2H.get((c, o), [0, 0, 0])[1] for o in otros); hra = sum(H2H.get((c, o), [0, 0, 0])[2] for o in otros)
+        return (-hw, -(hrs - hra), -hrs, -(x['rs'] - x['ra']), -x['rs'])
+    return sorted(grupo, key=k)
 rows.sort(key=lambda x: (-float(x['pct']), -x['w']))
+_orden = []
+for _p in sorted({x['pct'] for x in rows}, key=lambda v: -float(v)):
+    _orden += _desempate([x for x in rows if x['pct'] == _p])
+rows = _orden
 lw, ll = rows[0]['w'], rows[0]['l']
 for x in rows:
     gb = ((lw - x['w']) + (x['l'] - ll)) / 2
@@ -209,7 +239,9 @@ for x in rows:
     x['rk'] = ('G' + s_[1:]) if s_.startswith('W') else ('P' + s_[1:]) if s_.startswith('L') else s_
 # --- clasificación matemática (56 juegos; 1-4 directo al Round Robin, 5-6 Serie del Comodín, 7-8 fuera) ---
 # Usa el calendario real de los juegos que faltan y prueba todas las combinaciones de resultados.
-# Igual que los medios, un posible empate no le quita la clasificación a nadie: solo cuentan los que lo superarían.
+# Un empate en el último puesto clasificatorio NO asegura nada: el 6to lugar empatado se resuelve en el terreno (cláusula 1.04.3)
+# y el 4to por criterios de desempate; por eso, para marcar RR/C se cuentan también los que podrían igualarlo.
+# Para la E (eliminado) solo cuentan los que lo superarían, porque con un empate todavía tendría opción.
 JUEGOS = 56
 def _code(n):
     t = TEAMS.get(n) or TEAMS.get(unicodedata.normalize('NFKD', n).encode('ascii', 'ignore').decode())
@@ -232,13 +264,14 @@ if RESTO is not None and len(RESTO) <= 22:
         w = dict(W0)
         for i, (a_, h_) in enumerate(RESTO): w[a_ if m >> i & 1 else h_] += 1
         for c in w:
+            ge = sum(1 for u in w if u != c and w[u] >= w[c])
             gt = sum(1 for u in w if u != c and w[u] > w[c])
-            if gt > peor[c]: peor[c] = gt
+            if ge > peor[c]: peor[c] = ge
             if gt < mejor[c]: mejor[c] = gt
 else:  # muchos juegos por delante: cota simple con el máximo de victorias posibles
     MX = {x['code']: x['w'] + max(0, JUEGOS - x['w'] - x['l']) for x in rows}
     for c in W0:
-        peor[c] = sum(1 for u in W0 if u != c and MX[u] > W0[c])
+        peor[c] = sum(1 for u in W0 if u != c and MX[u] >= W0[c])
         mejor[c] = sum(1 for u in W0 if u != c and W0[u] > MX[c])
 for x in rows:
     c = x['code']
@@ -292,7 +325,7 @@ h1 em{{font-style:normal;color:#f4c21f}}
 .tr.cut{{border-bottom:3px dashed rgba(244,194,31,.75)}} .tr.out{{opacity:.5}}
 .q{{font-family:B;font-weight:800;font-size:22px;vertical-align:top;position:relative;top:4px;margin-left:6px;padding:1px 7px;border-radius:5px;letter-spacing:1px}}
 .q.RR{{background:#f4c21f;color:#0a1530}} .q.C{{background:#1fb45a;color:#fff}} .q.E{{background:#6b7280;color:#fff}}
-.ley{{display:flex;justify-content:center;gap:22px;padding:8px 0 0;font-family:B;font-weight:800;font-size:21px;color:#c9d2e6;letter-spacing:.5px}}
+.ley{{display:flex;justify-content:center;gap:18px;white-space:nowrap;padding:8px 0 0;font-family:B;font-weight:800;font-size:21px;color:#c9d2e6;letter-spacing:.5px}}
 .ley span{{display:inline-block;padding:0 6px;border-radius:4px;margin-right:6px}}
 .ley .dl{{border-bottom:3px dashed rgba(244,194,31,.75);width:26px;height:12px;display:inline-block;margin-right:6px}}
 .tr.first{{background:linear-gradient(90deg,rgba(244,194,31,.22),transparent 70%)}}
@@ -314,7 +347,7 @@ footer img{{height:98px}} .soc{{display:flex;gap:16px}}
 <div class="kick"><div class="lv"><img src="{b64(HERE/'kit/assets/logo_LVBP.png')}"></div><div>LVBP<small>TEMPORADA {d.year}-{str(d.year+1)[2:]}</small></div></div>
 <div class="tag">TABLA DE POSICIONES</div><h1>{titulo}</h1>
 <div class="type">Tras la jornada del {fecha_txt.split(' · ')[0].lower()}</div></div>
-<div class="tbl"><div class="th"><div style="text-align:center">#</div><div></div><div></div><div>EQUIPO</div><div>G</div><div>P</div><div>DIF</div><div>AVG</div><div>RACHA</div></div>{tr}<div class="ley"><div><span style="background:#f4c21f;color:#0a1530">RR</span>Clasificado al Round Robin</div><div><span style="background:#1fb45a">C</span>Clasificado a la postemporada</div><div><i class="dl"></i>Top 4: Round Robin · 5-6: Comodín</div></div></div>
+<div class="tbl"><div class="th"><div style="text-align:center">#</div><div></div><div></div><div>EQUIPO</div><div>G</div><div>P</div><div>DIF</div><div>AVG</div><div>RACHA</div></div>{tr}<div class="ley"><div><span style="background:#f4c21f;color:#0a1530">RR</span>Clasif. Round Robin</div><div><span style="background:#1fb45a">C</span>Clasif. postemporada</div><div><span style="background:#6b7280">E</span>Eliminado</div><div><i class="dl"></i>1-4: Round Robin · 5-6: Comodín</div></div></div>
 <footer><img src="{b64(HERE/'kit/assets/cj_logo_transparente.png')}">
 <div class="soc">{''.join(f'<div style="background:{bg}"><svg viewBox="0 0 24 24"><path d="{ic(k)}"/></svg></div>' for k,bg in [('instagram','linear-gradient(45deg,#f9a03f,#e1306c,#833ab4)'),('tiktok','#111'),('youtube','#ff0000'),('facebook','#1877f2')])}</div>
 <div class="hd"><em>@</em>deportesconcj</div></footer><div class="grain"></div></body></html>"""
