@@ -1,0 +1,180 @@
+{
+ "fecha": "22-12",
+ "items": [
+  {
+   "cat": "DOBLES",
+   "kind": "BATEO",
+   "value": "19",
+   "leaders": [
+    {
+     "id": 660681,
+     "name": "Leandro Cedeño",
+     "team": "Leones del Caracas",
+     "photo": true
+    }
+   ],
+   "rest": [
+    {
+     "rank": 2,
+     "name": "Simón Muzziotti",
+     "value": "17"
+    },
+    {
+     "rank": 3,
+     "name": "Herlis Rodríguez",
+     "value": "16"
+    },
+    {
+     "rank": 4,
+     "name": "Gabriel González",
+     "value": "15"
+    },
+    {
+     "rank": 4,
+     "name": "Edward Olivares",
+     "value": "15"
+    }
+   ]
+  },
+  {
+   "cat": "HOLDS",
+   "kind": "PICHEO",
+   "value": "11",
+   "leaders": [
+    {
+     "id": 660671,
+     "name": "Yorvin Pantoja",
+     "team": "Caribes de Anzoátegui",
+     "photo": true
+    }
+   ],
+   "rest": [
+    {
+     "rank": 2,
+     "name": "Daniel Juárez",
+     "value": "9"
+    },
+    {
+     "rank": 3,
+     "name": "Pedro García",
+     "value": "8"
+    },
+    {
+     "rank": 3,
+     "name": "Eduardo Salazar",
+     "value": "8"
+    },
+    {
+     "rank": 5,
+     "name": "Adbert Alzolay",
+     "value": "6"
+    }
+   ]
+  },
+  {
+   "cat": "TRIPLES",
+   "kind": "BATEO",
+   "value": "5",
+   "leaders": [
+    {
+     "id": 602074,
+     "name": "Yonathan Daza",
+     "team": "Leones del Caracas",
+     "photo": true
+    }
+   ],
+   "rest": [
+    {
+     "rank": 2,
+     "name": "Jorge Barrosa",
+     "value": "4"
+    },
+    {
+     "rank": 3,
+     "name": "Luisangel Acuña",
+     "value": "3"
+    },
+    {
+     "rank": 3,
+     "name": "Jaison Chourio",
+     "value": "3"
+    },
+    {
+     "rank": 3,
+     "name": "Aron Estrada",
+     "value": "3"
+    }
+   ]
+  },
+  {
+   "cat": "INNINGS",
+   "kind": "PICHEO",
+   "value": "61.2",
+   "leaders": [
+    {
+     "id": 448855,
+     "name": "Junior Guerra",
+     "team": "Bravos de Margarita",
+     "photo": true
+    }
+   ],
+   "rest": [
+    {
+     "rank": 2,
+     "name": "Ronnie Williams",
+     "value": "51.0"
+    },
+    {
+     "rank": 3,
+     "name": "Félix Doubront",
+     "value": "44.2"
+    },
+    {
+     "rank": 3,
+     "name": "Giussepe Velásquez",
+     "value": "44.2"
+    },
+    {
+     "rank": 5,
+     "name": "Williander Moreno",
+     "value": "43.1"
+    }
+   ]
+  },
+  {
+   "cat": "WHIP",
+   "kind": "PICHEO",
+   "value": "1.25",
+   "leaders": [
+    {
+     "id": 691908,
+     "name": "Giussepe Velásquez",
+     "team": "Águilas del Zulia",
+     "photo": true
+    }
+   ],
+   "rest": [
+    {
+     "rank": 2,
+     "name": "Jorge García",
+     "value": "1.43"
+    },
+    {
+     "rank": 3,
+     "name": "Ronnie Williams",
+     "value": "1.45"
+    },
+    {
+     "rank": 4,
+     "name": "Félix Doubront",
+     "value": "1.48"
+    },
+    {
+     "rank": 5,
+     "name": "Junior Guerra",
+     "value": "1.64"
+    }
+   ]
+  }
+ ]
+}
