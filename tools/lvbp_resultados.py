@@ -276,6 +276,10 @@ else:  # muchos juegos por delante: cota simple con el máximo de victorias posi
 for x in rows:
     c = x['code']
     x['clasif'] = 'RR' if peor[c] <= 3 else 'C' if peor[c] <= 5 else 'E' if mejor[c] >= 6 else ''
+# Ronda regular terminada: el orden final ya trae aplicados los desempates, así que manda el puesto.
+FINAL_RR = RESTO == [] and all(x['w'] + x['l'] >= JUEGOS for x in rows)
+if FINAL_RR:
+    for i, x in enumerate(rows): x['clasif'] = 'RR' if i < 4 else 'PI' if i < 6 else 'E'
 lead = CODE2[rows[0]['code']]
 tied = [x for x in rows if x['gb'] == '—']
 titulo = f"{lead[0].upper()}<br><em>MANDA</em>" if len(tied) == 1 else "EMPATE<br><em>ARRIBA</em>"
@@ -324,7 +328,7 @@ h1 em{{font-style:normal;color:#f4c21f}}
 .tr{{height:70px;border-bottom:1px solid rgba(255,255,255,.09)}} .tr:last-child{{border-bottom:0}}
 .tr.cut{{border-bottom:3px dashed rgba(244,194,31,.75)}} .tr.out{{opacity:.5}}
 .q{{font-family:B;font-weight:800;font-size:22px;vertical-align:top;position:relative;top:4px;margin-left:6px;padding:1px 7px;border-radius:5px;letter-spacing:1px}}
-.q.RR{{background:#f4c21f;color:#0a1530}} .q.C{{background:#1fb45a;color:#fff}} .q.E{{background:#6b7280;color:#fff}}
+.q.RR{{background:#f4c21f;color:#0a1530}} .q.C{{background:#1fb45a;color:#fff}} .q.PI{{background:#1fb45a;color:#fff}} .q.E{{background:#6b7280;color:#fff}}
 .ley{{display:flex;justify-content:center;gap:18px;white-space:nowrap;padding:8px 0 0;font-family:B;font-weight:800;font-size:21px;color:#c9d2e6;letter-spacing:.5px}}
 .ley span{{display:inline-block;padding:0 6px;border-radius:4px;margin-right:6px}}
 .ley .dl{{border-bottom:3px dashed rgba(244,194,31,.75);width:26px;height:12px;display:inline-block;margin-right:6px}}
@@ -347,7 +351,7 @@ footer img{{height:98px}} .soc{{display:flex;gap:16px}}
 <div class="kick"><div class="lv"><img src="{b64(HERE/'kit/assets/logo_LVBP.png')}"></div><div>LVBP<small>TEMPORADA {d.year}-{str(d.year+1)[2:]}</small></div></div>
 <div class="tag">TABLA DE POSICIONES</div><h1>{titulo}</h1>
 <div class="type">Tras la jornada del {fecha_txt.split(' · ')[0].lower()}</div></div>
-<div class="tbl"><div class="th"><div style="text-align:center">#</div><div></div><div></div><div>EQUIPO</div><div>G</div><div>P</div><div>DIF</div><div>AVG</div><div>RACHA</div></div>{tr}<div class="ley"><div><span style="background:#f4c21f;color:#0a1530">RR</span>Clasif. Round Robin</div><div><span style="background:#1fb45a">C</span>Clasif. postemporada</div><div><span style="background:#6b7280">E</span>Eliminado</div><div><i class="dl"></i>1-4: Round Robin · 5-6: Comodín</div></div></div>
+<div class="tbl"><div class="th"><div style="text-align:center">#</div><div></div><div></div><div>EQUIPO</div><div>G</div><div>P</div><div>DIF</div><div>AVG</div><div>RACHA</div></div>{tr}<div class="ley"><div><span style="background:#f4c21f;color:#0a1530">RR</span>Clasif. Round Robin</div><div><span style="background:#1fb45a">{'PI' if FINAL_RR else 'C'}</span>{'Play-in' if FINAL_RR else 'Clasif. postemporada'}</div><div><span style="background:#6b7280">E</span>Eliminado</div><div><i class="dl"></i>1-4: Round Robin · 5-6: Comodín</div></div></div>
 <footer><img src="{b64(HERE/'kit/assets/cj_logo_transparente.png')}">
 <div class="soc">{''.join(f'<div style="background:{bg}"><svg viewBox="0 0 24 24"><path d="{ic(k)}"/></svg></div>' for k,bg in [('instagram','linear-gradient(45deg,#f9a03f,#e1306c,#833ab4)'),('tiktok','#111'),('youtube','#ff0000'),('facebook','#1877f2')])}</div>
 <div class="hd"><em>@</em>deportesconcj</div></footer><div class="grain"></div></body></html>"""
