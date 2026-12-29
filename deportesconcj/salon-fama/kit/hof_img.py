@@ -1,7 +1,7 @@
 #!/usr/bin/env python3
 """Conteo del Salon de la Fama 2027 (Deportes con CJ).
 Uso: hof_img.py DD-MM-AAAA N felix abreu vizquel krod sandoval asdrubal SALIDA.jpg [--forzar]
-Lee estado.json (ultimo corte PUBLICADO). Imprime PUBLICAR o NO_PUBLICAR y solo dibuja si toca."""
+Lee estado.json (ultimo corte PUBLICADO). Desde el 29 dic 2026 siempre imprime PUBLICAR (actualizacion diaria)."""
 import sys,json,os
 from playwright.sync_api import sync_playwright
 K=os.path.dirname(os.path.abspath(__file__))
@@ -11,7 +11,7 @@ assert N>0 and all(0<=v<=N for v in V),'votos fuera de rango'
 e=json.load(open(K+'/estado.json')); N0=e['boletas']; F0=e['votos']['felix']
 assert N>=N0,'hay menos boletas que en el ultimo corte publicado: revisar datos'
 p0,p1=F0/N0*100,V[0]/N*100; d=p1-p0
-toca=N>N0 and (abs(d)>=3 or N-N0>=25)
+toca=True # CJ, 29 dic 2026: se publica TODOS los dias, sin minimo
 print(f"antes {p0:.1f}% ({F0}/{N0}) ahora {p1:.1f}% ({V[0]}/{N}) cambio {d:+.1f} boletas +{N-N0}")
 print('PUBLICAR' if toca else 'NO_PUBLICAR')
 if not (toca or forzar): sys.exit()
