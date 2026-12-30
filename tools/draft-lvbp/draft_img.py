@@ -18,7 +18,13 @@ def soc(k):
     return s if s.startswith('<svg') else f"<svg viewBox='0 0 24 24'><path fill='#fff' d='{s}'/></svg>"
 def pick(e, r): return next((p for p in D['picks'] if p['equipo']==e and p['ronda']==r), None)
 rows = ''; extra = ''
-if MODE == 'pick':
+if MODE == 'aviso':
+    big = ''; tag = 'ÚLTIMA HORA'; h1, h2 = 'DRAFT', 'RETRASADO'
+    rows = f"""<div class='av'><div class='vs'><div>{logo('MAG','xxl')}<b>2</b></div><i>FINAL COMODÍN</i><div><b>4</b>{logo('LAG','xxl')}</div></div>
+    <div class='pq'><b class='fit'>MAGALLANES PROTESTÓ EL JUEGO</b><span>Reclama un cupo mal inscrito en el roster de Tiburones, en el movimiento con el que entró Maikel García</span></div></div>
+    <div class='sc'><div style='--k:#1fa35a'><small>SI LA RECHAZAN</small><b>Tiburones sigue<br>y hay draft</b></div><div style='--k:#d2142b'><small>SI LA ACEPTAN</small><b>Se repite el juego<br>desde cero</b></div></div>
+    <div class='wt'>LA LVBP DEBE DECIDIR · DRAFT SIN HORA NUEVA</div>"""
+elif MODE == 'pick':
     e, r = sys.argv[3], int(sys.argv[4]); p = pick(e, r); n, c1, c2 = T[e]
     big = ''; tag = 'ADICIÓN' if p.get('adicion') else ('SUSTITUCIÓN' if p.get('por') else f'RONDA {r}'); h1, h2 = 'REFUERZO', 'PARA '+n.upper()
     nom = p['jugador'].upper().split(' ', 1)
@@ -66,6 +72,11 @@ h1{{font-family:A;font-weight:400;font-size:{124 if MODE=='ronda' else 112 if MO
 .chips{{position:relative;display:flex;gap:14px;margin-top:14px}}.chips span{{background:rgba(5,9,20,.7);border-radius:10px;padding:4px 20px;font-size:40px}}
 .por{{position:relative;margin-top:16px;display:flex;align-items:center;gap:16px}}.por small{{background:#e3263b;border-radius:8px;padding:2px 14px;font-size:32px}}.por b{{font-size:44px}}
 .mv{{height:206px;flex:none;background:#f4c21f;color:#0d1320;border-radius:26px;display:flex;align-items:center;justify-content:space-around}}.mv>div{{display:flex;align-items:center;gap:16px;font-family:A;font-size:44px}}.mv svg{{width:120px}}.lg.xl{{width:160px;height:160px;border-radius:50%;background:#0d1320;padding:22px}}
+.av{{flex:1;border-radius:26px;overflow:hidden;background:linear-gradient(100deg,#1f56b5,#123677 48%,#8f121a 52%,#d71f2a);display:flex;flex-direction:column;box-shadow:0 14px 34px rgba(0,0,0,.5)}}
+.vs{{flex:1;display:flex;align-items:center;justify-content:space-between;padding:0 44px}}.vs>div{{display:flex;align-items:center;gap:26px}}.vs b{{font-family:A;font-weight:400;font-size:170px;line-height:1.1}}.vs i{{background:#f4c21f;color:#0d1320;font-size:32px;padding:6px 14px;border-radius:8px;text-align:center;width:150px;line-height:1.05}}
+.lg.xxl{{width:220px;height:210px}}.pq{{background:rgba(5,9,20,.86);padding:12px 34px 18px}}.pq b{{display:block;font-family:A;font-weight:400;font-size:76px;width:max-content;white-space:nowrap;color:#f4c21f;line-height:1.2}}.pq span{{font-size:38px;line-height:1.1;display:block}}
+.sc{{display:flex;gap:12px;height:188px;flex:none}}.sc>div{{flex:1;border-radius:20px;background:var(--k);padding:12px 26px}}.sc small{{display:inline-block;background:rgba(5,9,20,.6);padding:1px 14px;border-radius:8px;font-size:32px}}.sc b{{display:block;font-size:50px;line-height:1.05;margin-top:8px}}
+.wt{{flex:none;background:#f4c21f;color:#0d1320;border-radius:16px;font-family:A;font-size:41px;text-align:center;padding:4px}}
 footer{{position:absolute;left:0;right:0;bottom:0;height:130px;background:#070c18;border-top:4px solid #f4c21f;display:flex;align-items:center;gap:18px;padding:0 40px}}footer>img{{height:100px;margin-right:8px}}
 .so{{width:50px;height:50px;border-radius:10px;display:flex;align-items:center;justify-content:center}}.so svg{{width:32px;height:32px;fill:#fff}}footer b{{margin-left:auto;font-family:A;font-weight:400;font-size:74px}}footer b em{{color:#f4c21f}}"""
 socs = ''.join(f"<div class='so' style='background:{c}'>{soc(k)}</div>" for k,c in [('ig','linear-gradient(45deg,#f9a03f,#e1306c,#833ab4)'),('tt','#222'),('yt','#f00'),('fb','#1877f2')])
