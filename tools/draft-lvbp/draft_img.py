@@ -22,7 +22,7 @@ if MODE == 'aviso':
     big = ''; tag = 'ÚLTIMA HORA'; h1, h2 = 'DRAFT', 'RETRASADO'
     rows = f"""<div class='av'><div class='vs'><div>{logo('MAG','xxl')}<b>2</b></div><i>FINAL COMODÍN</i><div><b>4</b>{logo('LAG','xxl')}</div></div>
     <div class='pq'><b class='fit'>MAGALLANES PROTESTÓ EL JUEGO</b><span>Reclama un cupo mal inscrito en el roster de Tiburones, en el movimiento con el que entró Maikel García</span></div></div>
-    <div class='sc'><div style='--k:#1fa35a'><small>SI LA RECHAZAN</small><b>Tiburones sigue<br>y hay draft</b></div><div style='--k:#d2142b'><small>SI LA ACEPTAN</small><b>Se repite el juego<br>desde cero</b></div></div>
+    <div class='sc'><div style='--k:#1fa35a'><small>SI LA RECHAZAN</small><b>Tiburones sigue y hay draft</b></div><div style='--k:#d2142b'><small>SI LA ACEPTAN</small><b>Se repite el juego desde cero</b></div></div>
     <div class='wt'>LA LVBP DEBE DECIDIR · DRAFT SIN HORA NUEVA</div>"""
 elif MODE == 'pick':
     e, r = sys.argv[3], int(sys.argv[4]); p = pick(e, r); n, c1, c2 = T[e]
@@ -80,6 +80,12 @@ h1{{font-family:A;font-weight:400;font-size:{124 if MODE=='ronda' else 112 if MO
 footer{{position:absolute;left:0;right:0;bottom:0;height:130px;background:#070c18;border-top:4px solid #f4c21f;display:flex;align-items:center;gap:18px;padding:0 40px}}footer>img{{height:100px;margin-right:8px}}
 .so{{width:50px;height:50px;border-radius:10px;display:flex;align-items:center;justify-content:center}}.so svg{{width:32px;height:32px;fill:#fff}}footer b{{margin-left:auto;font-family:A;font-weight:400;font-size:74px}}footer b em{{color:#f4c21f}}"""
 socs = ''.join(f"<div class='so' style='background:{c}'>{soc(k)}</div>" for k,c in [('ig','linear-gradient(45deg,#f9a03f,#e1306c,#833ab4)'),('tt','#222'),('yt','#f00'),('fb','#1877f2')])
+if MODE == 'aviso':
+    css += """.hd{left:36px;right:36px;top:34px}.tag{font-size:46px}.lv{top:30px;right:40px;width:200px;height:200px}
+h1{font-size:0;line-height:0;margin-top:8px}h1 br{display:none}h1 u,h1 em{display:block;text-decoration:none;font-size:340px;line-height:1.1;white-space:nowrap;width:max-content}h1 em{font-size:246px;margin-top:-22px}.ty{display:none}
+.list{top:712px}.vs{padding:0 60px}.vs b{font-size:92px}.lg.xxl{width:120px;height:112px}.vs i{width:auto;font-size:30px}.pq{padding:4px 30px 10px}.pq b{font-size:54px}.pq span{font-size:31px}
+.sc{height:112px}.sc>div{padding:8px 22px}.sc small{font-size:24px}.sc b{font-size:35px;margin-top:3px}.wt{font-size:36px;padding:0}"""
+    h1 = f'<u>{h1}</u>'
 html = f"""<meta charset=utf-8><style>{css}</style><body><div class=dots></div><div class=big>{big}</div><div class=lv><img src='{b('logo_LVBP.png')}'></div>
 <div class=hd><div class=tag>{tag}</div><h1>{h1}<br><em>{h2}</em></h1><div class=ty>Round Robin 2027 · {D['fecha'].lower()}</div></div>
 <div class=list>{rows}</div><footer><img src='{b('cj.png')}'>{socs}<b><em>@</em>deportesconcj</b></footer>
