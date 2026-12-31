@@ -111,6 +111,14 @@
    "de": "MAG",
    "pos": "Receptor",
    "por": "Angelo Cabral"
+  },
+  {
+   "ronda": 3,
+   "equipo": "LAG",
+   "jugador": "Carlos Pérez",
+   "de": "MAR",
+   "pos": "Receptor",
+   "por": "Leonardo Taveras"
   }
  ]
 }
