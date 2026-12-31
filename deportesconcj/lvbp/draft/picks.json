@@ -24,6 +24,14 @@
    "de": "MAG",
    "pos": "Infielder",
    "adicion": true
+  },
+  {
+   "ronda": 1,
+   "equipo": "ZUL",
+   "jugador": "Gabriel González",
+   "de": "CAR",
+   "pos": "Jardinero",
+   "adicion": true
   }
  ]
 }
