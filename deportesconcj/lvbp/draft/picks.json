@@ -95,6 +95,14 @@
    "jugador": "Saúl Terán",
    "de": "CAR",
    "pos": "Lanzador"
+  },
+  {
+   "ronda": 3,
+   "equipo": "ARA",
+   "jugador": "Gabriel Rincones Jr.",
+   "de": "MAG",
+   "pos": "Jardinero",
+   "por": "Zach Willeman"
   }
  ]
 }
