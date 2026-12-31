@@ -32,13 +32,13 @@ elif MODE == 'pick':
     por = f"<div class='por'><small>{'OCUPA' if p['por'].lower()=='cupo libre' else 'SALE'}</small><b>{p['por'].upper()}</b></div>" if p.get('por') else ''
     rows = f"<div class='card' style='--c1:{c1};--c2:{c2}'><div class='wm'><img src='{b(f'logo_{e}.png')}'></div><div class='nm'>{''.join(f'<b class=fit>{x}</b>' for x in nom)}</div><div class='chips'>{''.join(f'<span>{x.upper()}</span>' for x in chips)}</div>{por}</div><div class='mv'><div>{logo(p['de'],'xl')}<span>{T[p['de']][0].upper()}</span></div><svg viewBox='0 0 120 60'><path d='M0 22h78V4l42 26-42 26V38H0z' fill='#0d1320'/></svg><div>{logo(e,'xl')}<span>{n.upper()}</span></div></div>"
 elif MODE == 'ronda':
-    r = int(sys.argv[3]); big = str(r); tag = 'DRAFT ROUND ROBIN'; h1, h2 = 'RONDA', {1:'UNO',2:'DOS',3:'TRES',4:'CUATRO',5:'CINCO',6:'SEIS'}[r]
+    r = int(sys.argv[3]); big = str(r); tag = 'DRAFT · ADICIONES' if r==1 else 'DRAFT · SUSTITUCIONES'; h1, h2 = 'RONDA', {1:'UNO',2:'DOS',3:'TRES',4:'CUATRO',5:'CINCO',6:'SEIS'}[r]
     for i, e in enumerate(ORDEN, 1):
         p = pick(e, r); n, c1, c2 = T[e]
         if not p: mid = "<div class='tx'><b class='fit dim'>POR ELEGIR</b></div>"; frm = ''
         elif p.get('pasa'): mid = "<div class='tx'><b class='fit dim'>PASÓ SU TURNO</b></div>"; frm = ''
         else:
-            sub = f"Entra por {p['por']}" if p.get('por') else ('Adición' if p.get('adicion') else '')
+            sub = ('Cupo libre' if p['por'].lower()=='cupo libre' else f"Entra por {p['por']}") if p.get('por') else ('Adición' if p.get('adicion') else '')
             mid = f"<div class='tx'><b class='fit'>{p['jugador'].upper()}</b><i>{' · '.join(x for x in (p.get('pos') or '', sub) if x)}</i></div>"
             frm = f"<div class='from'><small>VIENE DE</small>{logo(p['de'],'s')}</div>"
         rows += f"<div class='row' style='--c1:{c1};--c2:{c2}'><div class='tm'>{logo(e)}<span>{n.upper()}</span></div>{mid}{frm}</div>"

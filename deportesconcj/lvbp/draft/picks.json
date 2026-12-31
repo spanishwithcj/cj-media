@@ -144,6 +144,16 @@
    "de": "CAR",
    "pos": "Lanzador",
    "por": "Kelvin Valdez"
+  },
+  {
+   "ronda": 4,
+   "equipo": "ARA",
+   "pasa": true
+  },
+  {
+   "ronda": 4,
+   "equipo": "LAG",
+   "pasa": true
   }
  ]
 }
