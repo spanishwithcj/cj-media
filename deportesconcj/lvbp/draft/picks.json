@@ -16,6 +16,14 @@
    "de": "MAG",
    "pos": "Lanzador",
    "adicion": true
+  },
+  {
+   "ronda": 1,
+   "equipo": "ARA",
+   "jugador": "Rougned Odor",
+   "de": "MAG",
+   "pos": "Infielder",
+   "adicion": true
   }
  ]
 }
