@@ -1,1 +1,13 @@
-{"fecha": "31 de diciembre", "picks": []}
+{
+ "fecha": "31 de diciembre",
+ "picks": [
+  {
+   "ronda": 1,
+   "equipo": "LAR",
+   "jugador": "Felipe Rivero",
+   "de": "MAG",
+   "pos": "Lanzador",
+   "adicion": true
+  }
+ ]
+}
