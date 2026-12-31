@@ -46,7 +46,7 @@ else:
     big = ''; tag = 'DRAFT ROUND ROBIN'; h1, h2 = 'TODOS LOS', 'REFUERZOS'
     for e in ORDEN:
         n, c1, c2 = T[e]; ps = sorted([p for p in D['picks'] if p['equipo']==e and not p.get('pasa')], key=lambda p: p['ronda'])
-        it = ''.join(f"<div class='it'>{logo(p['de'],'xs')}<div><b class='fit'>{p['jugador'].upper()}</b><i>{(p.get('pos') or '')}{(' · por '+p['por']) if p.get('por') else ''}</i></div></div>" for p in ps) or "<b class='dim'>SIN REFUERZOS</b>"
+        it = ''.join(f"<div class='it'>{logo(p['de'],'xs')}<div><b class='fit'>{p['jugador'].upper()}</b><i>{(p.get('pos') or '')}{(' · cupo libre' if p['por'].lower()=='cupo libre' else ' · por '+p['por']) if p.get('por') else ''}</i></div></div>" for p in ps) + ("<div class='it'><div><b class='dim'>PASÓ EN LA RONDA 4</b></div></div>" if len(ps)==3 else '') or "<b class='dim'>SIN REFUERZOS</b>"
         rows += f"<div class='row' style='--c1:{c1};--c2:{c2}'><div class='tm'>{logo(e)}<span>{n.upper()}</span></div><div class='grid'>{it}</div></div>"
 css = f"""@font-face{{font-family:A;src:url({b('anton.woff2','font/woff2')})}}@font-face{{font-family:B;font-weight:700;src:url({b('b7.woff2','font/woff2')})}}
 @font-face{{font-family:B;font-weight:800;src:url({b('b8.woff2','font/woff2')})}}@font-face{{font-family:C;src:url({b('cp.woff2','font/woff2')})}}
