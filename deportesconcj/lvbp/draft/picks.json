@@ -8,6 +8,14 @@
    "de": "MAG",
    "pos": "Lanzador",
    "adicion": true
+  },
+  {
+   "ronda": 1,
+   "equipo": "CCS",
+   "jugador": "Reid Birlingmair",
+   "de": "MAG",
+   "pos": "Lanzador",
+   "adicion": true
   }
  ]
 }
