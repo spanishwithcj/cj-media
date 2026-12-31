@@ -48,6 +48,14 @@
    "de": "CAR",
    "pos": "Lanzador",
    "por": "Cupo libre"
+  },
+  {
+   "ronda": 2,
+   "equipo": "ARA",
+   "jugador": "Enderson Franco",
+   "de": "MAG",
+   "pos": "Lanzador",
+   "por": "Beau Philip"
   }
  ]
 }
