@@ -53,7 +53,7 @@ css = f"""@font-face{{font-family:A;src:url({b('anton.woff2','font/woff2')})}}@f
 *{{margin:0;padding:0;box-sizing:border-box;font-style:normal}}
 body{{width:1080px;height:1350px;overflow:hidden;position:relative;color:#fff;font-family:B;font-weight:800;background:radial-gradient(ellipse at 78% 12%,#244a96,#13285a 38%,#0a1530 70%,#070e20)}}
 .dots{{position:absolute;inset:0;background-image:radial-gradient(rgba(255,255,255,.13) 2px,transparent 2.4px);background-size:14px 14px;-webkit-mask-image:linear-gradient(215deg,#000,transparent 55%)}}
-.big{{position:absolute;right:150px;top:-52px;font-family:A;font-size:430px;line-height:1.1;color:#f4c21f}}
+.big{{position:absolute;right:300px;top:-52px;font-family:A;font-size:430px;line-height:1.1;color:#f4c21f}}
 .lv{{position:absolute;right:52px;top:92px;width:210px;height:210px;border-radius:30px;background:#fff;padding:14px;transform:rotate(4deg);box-shadow:0 14px 30px rgba(0,0,0,.5)}}.lv img{{width:100%;height:100%;object-fit:contain}}
 .hd{{position:absolute;left:52px;top:30px}}.tag{{display:inline-block;background:#f4c21f;color:#0d1320;font-family:A;font-size:40px;padding:4px 18px;transform:rotate(-2deg)}}
 h1{{font-family:A;font-weight:400;font-size:{124 if MODE=='ronda' else 112 if MODE=='final' else 104}px;line-height:1.02;margin-top:12px;text-shadow:0 8px 20px rgba(0,0,0,.45)}}h1 em{{color:#f4c21f}}
