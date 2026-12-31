@@ -91,13 +91,6 @@
   },
   {
    "ronda": 3,
-   "equipo": "CCS",
-   "jugador": "Saúl Terán",
-   "de": "CAR",
-   "pos": "Lanzador"
-  },
-  {
-   "ronda": 3,
    "equipo": "ARA",
    "jugador": "Gabriel Rincones Jr.",
    "de": "MAG",
@@ -143,6 +136,14 @@
    "de": "MAR",
    "pos": "Lanzador",
    "por": "Clay Helvey"
+  },
+  {
+   "ronda": 3,
+   "equipo": "CCS",
+   "jugador": "Saúl Terán",
+   "de": "CAR",
+   "pos": "Lanzador",
+   "por": "Kelvin Valdez"
   }
  ]
 }
