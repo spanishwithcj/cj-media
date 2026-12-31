@@ -32,6 +32,14 @@
    "de": "CAR",
    "pos": "Jardinero",
    "adicion": true
+  },
+  {
+   "ronda": 1,
+   "equipo": "LAG",
+   "jugador": "Alfonso Hernández",
+   "de": "MAR",
+   "pos": "Lanzador",
+   "adicion": true
   }
  ]
 }
