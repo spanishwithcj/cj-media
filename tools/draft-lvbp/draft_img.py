@@ -26,7 +26,7 @@ if MODE == 'aviso':
     <div class='wt'>LA LVBP DEBE DECIDIR · DRAFT SIN HORA NUEVA</div>"""
 elif MODE == 'pick':
     e, r = sys.argv[3], int(sys.argv[4]); p = pick(e, r); n, c1, c2 = T[e]
-    big = ''; tag = 'ADICIÓN' if p.get('adicion') else ('SUSTITUCIÓN' if p.get('por') else f'RONDA {r}'); h1, h2 = 'REFUERZO', 'PARA '+n.upper()
+    big = ''; tag = 'ADICIÓN' if p.get('adicion') else ('SUSTITUCIÓN' if p.get('por') or r>1 else f'RONDA {r}'); h1, h2 = 'REFUERZO', 'PARA '+n.upper()
     nom = p['jugador'].upper().split(' ', 1)
     chips = [x for x in (p.get('pos'), f"Ronda {r}") if x]
     por = f"<div class='por'><small>{'OCUPA' if p['por'].lower()=='cupo libre' else 'SALE'}</small><b>{p['por'].upper()}</b></div>" if p.get('por') else ''
