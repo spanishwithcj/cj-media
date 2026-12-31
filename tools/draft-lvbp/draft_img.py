@@ -29,7 +29,7 @@ elif MODE == 'pick':
     big = ''; tag = 'ADICIÓN' if p.get('adicion') else ('SUSTITUCIÓN' if p.get('por') else f'RONDA {r}'); h1, h2 = 'REFUERZO', 'PARA '+n.upper()
     nom = p['jugador'].upper().split(' ', 1)
     chips = [x for x in (p.get('pos'), f"Ronda {r}") if x]
-    por = f"<div class='por'><small>SALE</small><b>{p['por'].upper()}</b></div>" if p.get('por') else ''
+    por = f"<div class='por'><small>{'OCUPA' if p['por'].lower()=='cupo libre' else 'SALE'}</small><b>{p['por'].upper()}</b></div>" if p.get('por') else ''
     rows = f"<div class='card' style='--c1:{c1};--c2:{c2}'><div class='wm'><img src='{b(f'logo_{e}.png')}'></div><div class='nm'>{''.join(f'<b class=fit>{x}</b>' for x in nom)}</div><div class='chips'>{''.join(f'<span>{x.upper()}</span>' for x in chips)}</div>{por}</div><div class='mv'><div>{logo(p['de'],'xl')}<span>{T[p['de']][0].upper()}</span></div><svg viewBox='0 0 120 60'><path d='M0 22h78V4l42 26-42 26V38H0z' fill='#0d1320'/></svg><div>{logo(e,'xl')}<span>{n.upper()}</span></div></div>"
 elif MODE == 'ronda':
     r = int(sys.argv[3]); big = str(r); tag = 'DRAFT ROUND ROBIN'; h1, h2 = 'RONDA', {1:'UNO',2:'DOS',3:'TRES',4:'CUATRO',5:'CINCO',6:'SEIS'}[r]

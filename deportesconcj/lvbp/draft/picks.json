@@ -40,6 +40,14 @@
    "de": "MAR",
    "pos": "Lanzador",
    "adicion": true
+  },
+  {
+   "ronda": 2,
+   "equipo": "LAR",
+   "jugador": "Yorvin Pantoja",
+   "de": "CAR",
+   "pos": "Lanzador",
+   "por": "Cupo libre"
   }
  ]
 }
