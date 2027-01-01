@@ -1,5 +1,6 @@
 # Publica en Instagram, TikTok y Facebook con Metricool (secreto METRICOOL_TOKEN) o, si no está, con Buffer (BUFFER_KEY). Uso: python3 publicar.py aviso.json   |   python3 publicar.py --probar
 # Las claves van en GitHub > Settings > Secrets. Nunca se imprime ni se guarda.
+# A TikTok va siempre la imagen como foto: ahí las fotos rinden mucho más que el reel. El reel va a Instagram y Facebook.
 # Escribe <aviso>.estado.md con lo que pasó en cada red. Nunca reintenta una publicación: así no salen repetidas.
 import json, os, sys, time, urllib.request, urllib.error, pathlib
 API = os.environ.get('BUFFER_API', 'https://api.buffer.com'); KEY = os.environ.get('BUFFER_KEY', '').strip()
@@ -14,14 +15,17 @@ def mc(metodo, ruta, cuerpo=None):
         raise RuntimeError('Metricool no aceptó la clave: revisa METRICOOL_TOKEN y que el plan sea Advanced' if e.code in (401, 403) else f'Metricool respondió {e.code}: {e.read().decode(errors="replace")[:300]}')
     d = json.loads(t) if t.strip() else {}
     return d.get('data', d) if isinstance(d, dict) else d
-def cuerpo_mc(A, minutos=2, borrador=False):
+def cuerpo_mc(A, minutos=2, borrador=False, redes=REDES):
     import datetime; from zoneinfo import ZoneInfo
     f = (datetime.datetime.now(ZoneInfo('America/Santiago')) + datetime.timedelta(minutes=minutos)).replace(second=0, microsecond=0)
     v = bool(A['video']); tk = {'privacyOption': 'PUBLIC_TO_EVERYONE', 'title': A['titulo'][:90]}
     if not v: tk['autoAddMusic'] = True
-    return {'autoPublish': True, 'draft': borrador, 'text': A['texto'], 'media': [A['video'] or A['foto']], 'saveExternalMediaFiles': True, 'providers': [{'network': r} for r in REDES],
+    d = {'autoPublish': True, 'draft': borrador, 'text': A['texto'], 'media': [A['video'] or A['foto']], 'saveExternalMediaFiles': True, 'providers': [{'network': r} for r in redes],
             'publicationDate': {'dateTime': f.strftime('%Y-%m-%dT%H:%M:%S'), 'timezone': 'America/Santiago'},
             'instagramData': {'type': 'REEL', 'showReelOnFeed': True} if v else {'type': 'POST'}, 'facebookData': {'type': 'REEL' if v else 'POST'}, 'tiktokData': tk}
+    for r in REDES:
+        if r not in redes: d.pop(r + 'Data')
+    return d
 def esperar(u):
     for _ in range(20):
         try: urllib.request.urlopen(urllib.request.Request(u, method='HEAD'), timeout=30); return
@@ -34,18 +38,25 @@ def metricool():
         try: assert p.get('media'), 'Metricool guardó la prueba sin la imagen'
         finally: mc('DELETE', f"/v2/scheduler/posts/{p['id']}")
         print('✅ Metricool conectado: aceptó la publicación de prueba con imagen para', ', '.join(x['network'] for x in p['providers']), 'y la borré. No se publicó nada.'); sys.exit(0)
-    A = json.load(open(sys.argv[1])); esperar(A['video'] or A['foto'])
-    p = mc('POST', '/v2/scheduler/posts', cuerpo_mc(A))
-    if not p.get('media'):
-        mc('DELETE', f"/v2/scheduler/posts/{p['id']}"); raise RuntimeError('Metricool no pudo tomar la imagen o el video')
-    est = {}; time.sleep(0 if ESPERA < 5 else 120)
+    A = json.load(open(sys.argv[1])); foto = dict(A, video=None)
+    envios = [(A, ('instagram', 'facebook')), (foto, ('tiktok',))] if A['video'] and A['foto'] else [(A, REDES)]
+    out, ids = [], {}
+    for B, redes in envios:
+        try:
+            esperar(B['video'] or B['foto']); p = mc('POST', '/v2/scheduler/posts', cuerpo_mc(B, redes=redes))
+            if not p.get('media'): mc('DELETE', f"/v2/scheduler/posts/{p['id']}"); raise RuntimeError('Metricool no pudo tomar la imagen o el video')
+            ids[p['id']] = redes
+        except Exception as e: out += [f'- ❌ **{r}**: {e}' for r in redes]
+    if ids: time.sleep(0 if ESPERA < 5 else 120)
+    est = {}
     for _ in range(40):
-        try: est = {x['network']: x for x in mc('GET', f"/v2/scheduler/posts/{p['id']}")['providers']}
-        except Exception: pass
-        if est and all(x['status'] in ('PUBLISHED', 'ERROR') for x in est.values()): break
+        for i, redes in ids.items():
+            try: est.update({x['network']: x for x in mc('GET', f'/v2/scheduler/posts/{i}')['providers'] if x['network'] in redes})
+            except Exception: pass
+        q = [r for v in ids.values() for r in v]
+        if all(est.get(r, {}).get('status') in ('PUBLISHED', 'ERROR') for r in q): break
         time.sleep(ESPERA)
-    out = []
-    for r in REDES:
+    for r in [r for v in ids.values() for r in v]:
         x = est.get(r, {}); e = x.get('status')
         out.append(f"- ✅ **{r}**: [publicado]({x['publicUrl']})" if e == 'PUBLISHED' and x.get('publicUrl') else f'- ✅ **{r}**: publicado' if e == 'PUBLISHED' else f"- ❌ **{r}**: {x.get('detailedStatus')}" if e == 'ERROR' else f'- ⏳ **{r}**: Metricool lo recibió y sigue publicando; revísalo en unos minutos')
     return out
@@ -73,14 +84,14 @@ def main():
         for r in REDES: print(f"{r}: {C[r]['name']} ({C[r]['type']})" if r in C else f'{r}: NO CONECTADO')
         sys.exit(1 if falta else 0)
     A = json.load(open(sys.argv[1])); out = []; ids = {}
-    for u in {x for x in (A['video'] or A['foto'], A['tiktok']) if x}:    # el archivo tiene que estar público antes
+    for u in {x for x in (A['video'], A['foto']) if x}:    # el archivo tiene que estar público antes
         for _ in range(20):
             try: urllib.request.urlopen(urllib.request.Request(u, method='HEAD'), timeout=30); break
             except Exception: time.sleep(ESPERA)
         else: raise RuntimeError('El archivo no quedó público: ' + u)
     for r in REDES:
         if r in falta: out.append(f'- ❌ **{r}**: no está conectado en Buffer'); continue
-        v = A['tiktok'] if r == 'tiktok' else A['video']
+        v = None if r == 'tiktok' else A['video']
         i = {'text': A['texto'], 'channelId': C[r]['id'], 'schedulingType': 'automatic', 'mode': 'shareNow', 'assets': [{'video': {'url': v}} if v else {'image': {'url': A['foto']}}]}
         t = 'reel' if v else 'post'
         if r == 'instagram': i['metadata'] = {'instagram': {'type': t, 'shouldShareToFeed': True}}

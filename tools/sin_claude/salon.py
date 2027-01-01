@@ -49,9 +49,7 @@ Sígueme en @deportesconcj, que voy actualizando el conteo ⚾
 #FelixHernandez #SalonDeLaFama #MLB #BobbyAbreu #BeisbolVenezolano"""
 assert len(txt) < 2200
 (D/'hof.txt').write_text(txt)
-tk = D/'hof.mp4'
-subprocess.run(['ffmpeg', '-y', '-v', 'error', '-loop', '1', '-framerate', '30', '-t', '10', '-i', str(D/'hof.jpg'), '-t', '10', '-i', str(HERE/'kit/assets/theme2.mp3'), '-filter_complex', '[0]split[a][b];[a]scale=1080:1920:force_original_aspect_ratio=increase,crop=1080:1920,boxblur=30:2,eq=brightness=-0.3[f];[f][b]overlay=0:(H-h)/2-60,format=yuv420p[v];[1]afade=t=in:d=0.4,afade=t=out:st=8.5:d=1.5[z]', '-map', '[v]', '-map', '[z]', '-c:v', 'libx264', '-crf', '20', '-c:a', 'aac', '-b:a', '192k', '-movflags', '+faststart', '-t', '10', str(tk)], check=True)
 U = f'https://raw.githubusercontent.com/spanishwithcj/cj-media/auto-lvbp/{DATE}/'; tit = f"El Rey Félix va en {pc(V['felix'])} rumbo a Cooperstown"
-(PUB/'aviso_hof.json').write_text(json.dumps({'titulo': tit, 'texto': txt, 'video': None, 'foto': U + 'hof.jpg', 'tiktok': U + 'hof.mp4'}, ensure_ascii=False))
+(PUB/'aviso_hof.json').write_text(json.dumps({'titulo': tit, 'texto': txt, 'video': None, 'foto': U + 'hof.jpg'}, ensure_ascii=False))
 (PUB/'aviso_hof.titulo').write_text(f'SALÓN DE LA FAMA {hoy:%d-%m}'); (PUB/'aviso_hof.md').write_text(f"@spanishwithcj **Conteo del Salón de la Fama**\n\n![]({U}hof.jpg)\n\n**Descripción para copiar:**\n```\n{txt}\n```")
 ST.write_text(json.dumps({'fecha': DATE, 'publicado': DATE, 'boletas': N, 'votos': V})); print('LISTO', N, V)

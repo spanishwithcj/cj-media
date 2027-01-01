@@ -16,16 +16,10 @@ dd, mm = DATE[8:], DATE[5:7]
 CIERRE = ("Muchas gracias por leer, y recuerda que si estás fuera de Venezuela y quieres estar al tanto de la LVBP, sígueme en @deportesconcj ⚾\n\n"
           "📘 LVBP · El libro de los datos: récords, estadísticas y curiosidades de la historia de la liga. Link en mi perfil (desde Venezuela, escríbeme por DM y pagas por Pago Móvil)\n\n")
 TAG = {'Leones':'#LeonesDelCaracas','Tigres':'#TigresDeAragua','Cardenales':'#CardenalesDeLara','Aguilas':'#AguilasDelZulia','Caribes':'#Caribes','Navegantes':'#Magallanes','Tiburones':'#Tiburones','Bravos':'#BravosDeMargarita'}
-def para_tiktok(jpg):   # TikTok: la imagen va como video de 10 s con tu tema (Buffer no pone música)
-    mp4 = jpg.with_suffix('.mp4'); m = HERE/'kit/assets/theme2.mp3'
-    run('ffmpeg', '-y', '-v', 'error', '-loop', '1', '-framerate', '30', '-t', '10', '-i', jpg.resolve(), '-t', '10', '-i', m, '-filter_complex',
-        '[0]split[a][b];[a]scale=1080:1920:force_original_aspect_ratio=increase,crop=1080:1920,boxblur=30:2,eq=brightness=-0.3[f];[f][b]overlay=0:(H-h)/2-60,format=yuv420p[v];[1]afade=t=in:d=0.4,afade=t=out:st=8.5:d=1.5[a1]',
-        '-map', '[v]', '-map', '[a1]', '-c:v', 'libx264', '-crf', '20', '-r', '30', '-c:a', 'aac', '-b:a', '192k', '-movflags', '+faststart', '-t', '10', mp4.resolve())
-    return mp4.name
 def aviso(nombre, titulo, archivos, texto):
     video = next((a for a in archivos if a.endswith('.mp4')), None); foto = next((a for a in archivos if a.endswith('.jpg')), None)
     u = lambda a: f'{RAW}/{DATE}/{a}' if a else None
-    (PUB/f'aviso_{nombre}.json').write_text(json.dumps({'titulo': titulo, 'texto': texto, 'video': u(video), 'foto': u(foto), 'tiktok': u(video or para_tiktok(D/foto))}, ensure_ascii=False))
+    (PUB/f'aviso_{nombre}.json').write_text(json.dumps({'titulo': titulo, 'texto': texto, 'video': u(video), 'foto': u(foto)}, ensure_ascii=False))
     md = [f'@spanishwithcj **{titulo}**', '']
     for a in archivos:
         u = f'{RAW}/{DATE}/{a}'; md.append(f'![]({u})' if a.endswith('.jpg') else f'🎬 [Descargar el reel]({u})'); md.append('')
