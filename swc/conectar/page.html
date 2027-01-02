@@ -1,0 +1,85 @@
+<html><body style="margin:0;background:#000"><canvas id=c width=1080 height=1920></canvas><script>
+const g=c.getContext('2d'),BG='#0E1424',W='#F5F1E6',DIM='#8C96AD',LINE='#2A3450',OR='#FF9A3D';
+const C={'qué':'#F5F1E6','va':'#FFC93C','sa':'#FF7A59','ce':'#3FD9B0','roy':'#7DB5FF','a':'#FF7A59','cer':'#3FD9B0','Qué':'#F5F1E6','vas':'#FFC93C','hacer':'#3FD9B0','hoy':'#7DB5FF'};
+const cl=(x,a=0,b=1)=>Math.max(a,Math.min(b,x)),ease=x=>{x=cl(x);return 1-Math.pow(1-x,3)},io=x=>{x=cl(x);return x*x*(3-2*x)};
+let D,M,logo;const mix=(a,b,k)=>a+(b-a)*k;
+function T(s,x,y,sz,col,o={}){g.font=`${o.w||800} ${sz}px ${o.f||'Inter Display, Inter'}`;g.fillStyle=col;g.textAlign=o.al||'left';g.textBaseline='alphabetic';g.letterSpacing=(o.ls||0)+'px';g.fillText(s,x,y);const w=g.measureText(s).width;g.letterSpacing='0px';return w}
+const mono={f:'Liberation Mono',w:700};
+function RR(x,y,w,h,r,col){g.fillStyle=col;g.beginPath();g.roundRect(x,y,w,h,r);g.fill()}
+// letras: [char, grupo(palabra), grupo final(sílaba)]
+const L=[['Q',0,0],['u',0,0],['é',0,0],['v',1,1],['a',1,1],['s',1,2],['a',2,2],['h',3,2],['a',3,2],['c',3,3],['e',3,3],['r',3,4],['h',4,4],['o',4,4],['y',4,4]];
+const SY=['qué','va','sa','ce','roy'];
+function pos(k){ // k=0..3 estado
+ const fs=82;g.font=`800 ${fs}px Inter Display`;const gap=30;let x=0,prev=null,P=[];
+ for(let i=0;i<L.length;i++){let [ch,w]=L[i],grp='w'+w,hide=0;
+  if(k>=1&&i==5)grp='w2'; 
+  if(k>=2){if(i==7)hide=1;if(i==8)hide=2;if(i==5||i==6||i==7||i==8)grp='w2';if(i>=9&&i<=11)grp='w3'}
+  if(k>=3){if(i==11)grp='w4';if(i==12)hide=1}
+  if(prev!==null&&grp!==prev&&!hide)x+=gap;
+  const cw=g.measureText(ch).width;
+  if(hide==2){P.push({x:P[6].x,a:0});continue}
+  if(hide){P.push({x:x,a:0});continue}
+  P.push({x,a:1,w:cw});x+=cw;prev=grp}
+ const off=(1080-x)/2;P.forEach(p=>p.x+=off);return P}
+function letters(k0,k1,m,y,t){const A=pos(k0),B=pos(k1);g.font='800 82px Inter Display';
+ const col=(i,k)=>{const s=L[i][2];if(k==0)return W;if(k==1)return s==1?C.va:(i==5||i==6)?C.sa:W;if(k==2)return s==1?C.va:s==2?C.sa:(s==3||i==11)?C.ce:W;return C[SY[s]]};
+ let box=null;
+ for(let i=0;i<L.length;i++){const e=io(m),x=mix(A[i].x,B[i].x,e),a=mix(A[i].a,B[i].a,e);let yy=y;
+  const mover=(k1==1&&k0==0&&i==5)||(k1==3&&k0==2&&i==11)||(k1==2&&k0==1&&i==8);
+  if(mover)yy-=Math.sin(Math.PI*cl(m))*95;
+  if(a<.01)continue;g.globalAlpha=a;T(L[i][0],x,yy,82,m>.5?col(i,k1):col(i,k0))
+  // tachar la H
+  if((L[i][0]=='h')&&B[i].a==0&&A[i].a==1){const q=cl((m+.9)/.6);}
+  g.globalAlpha=1}
+ T('¿',mix(A[0].x,B[0].x,io(m))-46,y,82,DIM);const z=p=>{const q=p[14];return q.x+(q.w||50)};T('?',mix(z(A),z(B),io(m))+6,y,82,DIM);
+ return B}
+function strike(k,i,y,p){const P=pos(k),q=P[i];if(p<=0)return;g.strokeStyle='#FF5A5A';g.lineWidth=9;g.lineCap='round';g.beginPath();g.moveTo(q.x-8,y-4);g.lineTo(q.x-8+(q.w+16)*ease(p),y-4-54*ease(p));g.stroke()}
+function wave(pl,t,x,y,w,h,o={}){const n=pl.pk.length,bw=w/n,pr=cl((t-pl.s)/pl.d);
+ RR(x-30,y-30,w+60,h+(o.nolab?60:130),28,'#151D33');
+ for(let i=0;i<n;i++){const f=(i+.5)/n,s=pl.syl.find(q=>f>=q[1]&&f<q[2])||pl.syl[pl.syl.length-1];const on=f<=pr&&t>=pl.s;
+  let col=o.plain?W:C[s[0]];g.globalAlpha=on?1:.26;const hh=Math.max(5,Math.pow(pl.pk[i],.75)*h*ease((t-o.t0)*2.2-f*.5));g.fillStyle=col;g.beginPath();g.roundRect(x+i*bw+1,y+h/2-hh/2,bw-2,hh,2);g.fill()}
+ g.globalAlpha=1;
+ if(t>=pl.s-.05&&pr<1){const px=x+pr*w;g.fillStyle=W;g.fillRect(px-2,y-18,4,h+36);g.beginPath();g.arc(px,y-18,9,0,7);g.fill()}
+ if(!o.nolab)for(const s of pl.syl){const a=x+s[1]*w,b=x+s[2]*w,act=t>=pl.s&&pr>=s[1]&&pr<s[2]&&pr<1;g.globalAlpha=(t>=pl.s&&pr>=s[1])?1:.45;g.fillStyle=C[s[0]];g.fillRect(a+4,y+h+22,b-a-8,6);T(s[0],(a+b)/2,y+h+76,act?50:44,C[s[0]],{al:'center'});g.globalAlpha=1}}
+function cur(list,t){let r=list[0];for(const p of list)if(t>=p.s-.3)r=p;return r}
+const TXT={A:['Can you hear','all 5 words?'],B:['You know all','5 of them'],C:['On paper:','5 separate words'],D:['The S jumps','to the next word'],E:['The H is silent,','so A + A = A'],F:['The R','jumps too'],G:['This is what','you really hear'],H:['Your turn!','Say it with me'],I:['So, what are you','going to do today?']};
+const TAG={A:'LISTEN',B:'THE PROBLEM',C:'SLOW',D:'LINK 1 OF 3',E:'LINK 2 OF 3',F:'LINK 3 OF 3',G:'ALL TOGETHER',H:'REPEAT',I:'COMMENT'};
+const K='ABCDEFGHI';
+window.draw=t=>{let s='A';for(const k of K)if(t>=M[k])s=k;const t0=M[s],u=t-t0,P=D.plays,i0=K.indexOf(s);
+ g.fillStyle=BG;g.fillRect(0,0,1080,1920);
+ // cuadrícula de cuaderno
+ g.fillStyle='#141C31';for(let y=60;y<1920;y+=60)g.fillRect(0,y,1080,1);
+ g.drawImage(logo,70,120,110,110);T('Spanish with CJ',204,168,40,W,{w:700});T(TAG[s],204,214,28,OR,{...mono,ls:1});
+ const ends=[...K].map(k=>M[k]).concat(M.T);let x=70;const tot=940-8*10;for(let i=0;i<9;i++){const w=tot*(ends[i+1]-ends[i])/M.T;RR(x,262,w,8,4,LINE);const q=cl((t-ends[i])/(ends[i+1]-ends[i]));if(q>0)RR(x,262,Math.max(8,w*q),8,4,OR);x+=w+10}
+ const e=s=='A'?1:ease(u*3.2);g.globalAlpha=e;TXT[s].forEach((l,i)=>{const sz=l.length>16?102:112;T(l,70,410+i*122+(1-e)*30,sz,i==1&&'ABCDEFH'.includes(s)?OR:W,{ls:-2})});g.globalAlpha=1;
+ const y=770,wy=930,wh=300;
+ const lab=(l,yy=632)=>T(l,540,yy+8,30,DIM,{...mono,al:'center',ls:1});
+ const cap=(a,b)=>{if(a)T(a,540,1500,52,W,{w:700,al:'center'});if(b)T(b,540,1568,42,DIM,{w:500,al:'center'})};
+ const rate=p=>{if(p.k!=1){RR(840,wy-76,170,52,26,OR);T(p.k<=.5?'½ SPEED':'SLOW',925,wy-40,28,BG,{...mono,al:'center'})}};
+ if(s=='A'){lab('NATURAL SPEED');for(let i=0;i<5;i++)T('?',540+(i-2)*150,y+10,120,LINE,{al:'center'});wave(P[0],t,90,wy,900,wh,{plain:1,t0:-1,nolab:1});cap('Listen…')}
+ if(s=='B'){const Q=pos(0);const wd=u/.28;g.save();lab('WHAT I SAID');
+  let P0=pos(0);for(let i=0;i<15;i++){const w=L[i][1],a=ease((u-.1-w*.28)*5);g.globalAlpha=a;T(L[i][0],P0[i].x,y+(1-a)*40,82,W)}g.globalAlpha=1;g.restore();
+  const names=[['qué','what'],['vas','you go'],['a','to'],['hacer','do'],['hoy','today']];
+  names.forEach((n,i)=>{const a=ease((u-.1-i*.28)*4),yy=900+i*102;g.globalAlpha=a;RR(90,yy,900,84,20,'#151D33');T(n[0],130,yy+59,50,[C['Qué'],C.va,C.sa,C.ce,C.roy][i]);T(n[1],950,yy+57,44,DIM,{w:500,al:'right'});g.globalAlpha=1});
+  if(t>M.B2)cap('So why can’t you hear them?')}
+ if(s=='C'){letters(0,0,1,y,t);lab('ON PAPER');wave(P[1],t,90,wy,900,wh,{t0});cap('Word by word, it’s easy.','Nobody talks like this.')}
+ const step=(k,pl,c1,c2,mt)=>{const m=(u-mt)/.55;letters(k-1,k,m,y,t);
+  if(k==2)strike(1,7,y,m<=.25?(u-mt+.7)/.35:0);if(k==3)strike(2,12,y,m<=.25?(u-mt+.7)/.35:0);
+  lab(m>.5?'OUT LOUD':'ON PAPER');const p=cur(pl,t);wave(p,t,90,wy,900,wh,{t0});rate(p);cap(c1,c2)};
+ if(s=='D')step(1,[P[2],P[3]],'vas a  →  va·sa','you say it as one word',1.6);
+ if(s=='E')step(2,[P[4],P[5]],'a hacer  →  a·cer','one A, no H',1.9);
+ if(s=='F')step(3,[P[6],P[7]],'(ha)cer hoy  →  ce·roy','the R starts the next syllable',1.2);
+ if(s=='G'||s=='H'){letters(3,3,1,y,t);lab('OUT LOUD');const p=s=='G'?cur([P[8],P[9]],t):P[10];
+  if(s=='H'&&t>=M.gap){const q=cl((t-M.gap-.1)/1.25);RR(60,wy-30,960,wh+130,28,'#151D33');T('NOW YOU',540,wy+110,100,W,{al:'center'});SY.forEach((n,i)=>{const on=q>i/5;const X=100+i*178;RR(X,wy+190,166,110,20,on?C[n]:LINE);T(n,X+83,wy+264,54,on?BG:DIM,{al:'center'})});}
+  else{wave(p,t,90,wy,900,wh,{t0});rate(p)}
+  cap('5 words → 5 syllables','What are you going to do today?')}
+ if(s=='I'){const m=(u-.3)/.6;letters(3,0,m,y,t);lab('ANSWER IN SPANISH');
+  RR(60,890,960,420,28,'#151D33');g.drawImage(logo,110,935,120,120);T('@spanishwithcj',260,985,52,W);T('Your answer in the comments:',260,1040,36,DIM,{w:500});
+  const s1='Hoy voy a…',n=Math.floor(cl((u-.7)/1)*s1.length);RR(110,1100,860,150,24,BG);T(s1.slice(0,n)+(Math.floor(t*2.5)%2?'|':''),150,1198,66,OR);
+  const a=ease((u-.1)*4);g.globalAlpha=a;RR(240,1420,600,120,60,'#E62E2E');T('SUBSCRIBE',540,1500,60,'#fff',{al:'center',ls:1});g.globalAlpha=1}
+ T('@spanishwithcj',540,1690,38,DIM,{w:600,al:'center'})};
+window.init=async(d)=>{D=d;M=d.M;logo=new Image();logo.src='logo.png';await logo.decode();g.save();
+ // logo circular
+ const o=document.createElement('canvas');o.width=o.height=300;const q=o.getContext('2d');q.beginPath();q.arc(150,150,146,0,7);q.clip();q.drawImage(logo,0,0);logo=o;await document.fonts.ready;return M.T}
+window.grab=t=>{draw(t);return c.toDataURL('image/jpeg',.93).slice(23)}
+</script></body></html>
